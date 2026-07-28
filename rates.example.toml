@@ -1,0 +1,19 @@
+# Rates are YOUR responsibility to verify against your provider's current pricing.
+#
+# This file ships with no numbers on purpose. A library that hardcodes prices ships
+# stale ones the moment a provider changes them, and a confidently wrong spend report
+# is worse than an obviously incomplete one.
+#
+# Bump `version` whenever any rate changes. It is stamped onto every row priced under
+# it, so historical totals stay reproducible after a re-pricing.
+
+version = "2026-07-28.example"
+
+[models]
+# Verified entries: USD per 1,000,000 tokens.
+# "some-model" = { input_per_mtok = 0.80, output_per_mtok = 4.00 }
+
+# Listed but unverified. These log cost as NULL and show up in unpriced_models().
+# Listing a model you haven't priced is useful — it makes the gap visible instead
+# of letting the call vanish from every report.
+"example-model-pending-verification" = {}
